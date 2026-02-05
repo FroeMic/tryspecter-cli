@@ -128,6 +128,20 @@ describe('types', () => {
       const result = CompanyListSchema.safeParse(data);
       expect(result.success).toBe(true);
     });
+
+    it('should validate company list without shared_with field', () => {
+      const data = {
+        id: 'a1d2434c-e089-480a-8a27-9909d2f558b4',
+        name: 'Target Companies',
+        created_at: '2025-01-15T10:30:00Z',
+        updated_at: '2025-01-20T14:45:00Z',
+        is_global: false,
+        company_count: 150,
+      };
+
+      const result = CompanyListSchema.safeParse(data);
+      expect(result.success).toBe(true);
+    });
   });
 
   describe('PeopleListSchema', () => {
@@ -140,6 +154,20 @@ describe('types', () => {
         is_global: false,
         people_count: 75,
         shared_with: [],
+      };
+
+      const result = PeopleListSchema.safeParse(data);
+      expect(result.success).toBe(true);
+    });
+
+    it('should validate people list without shared_with field', () => {
+      const data = {
+        id: 'b2e3545d-f190-591b-9b38-0010e3g669c5',
+        name: 'Key Contacts',
+        created_at: '2025-01-15T10:30:00Z',
+        updated_at: '2025-01-20T14:45:00Z',
+        is_global: false,
+        people_count: 75,
       };
 
       const result = PeopleListSchema.safeParse(data);

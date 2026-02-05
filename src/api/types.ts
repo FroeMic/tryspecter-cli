@@ -331,7 +331,7 @@ export const CompanyListSchema = z.object({
   updated_at: z.string(),
   is_global: z.boolean(),
   company_count: z.number(),
-  shared_with: z.array(z.string()),
+  shared_with: z.array(z.string()).optional(),
 });
 
 export type CompanyList = z.infer<typeof CompanyListSchema>;
@@ -343,7 +343,7 @@ export const PeopleListSchema = z.object({
   updated_at: z.string(),
   is_global: z.boolean(),
   people_count: z.number(),
-  shared_with: z.array(z.string()),
+  shared_with: z.array(z.string()).optional(),
 });
 
 export type PeopleList = z.infer<typeof PeopleListSchema>;
